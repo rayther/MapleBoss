@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>&#47700;&#51060;&#54540; &#51452;&#44036; &#48372;&#49828; &#49688;&#51061; &#44228;&#49328;&#44592;</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232878ff'/%3E%3Cpath d='M33 8 18 31h11l-5 25 22-32H34l5-16z' fill='%23ffcf5a'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="ghost-button icon-button hidden" id="backToCharacters" type="button" aria-label="&#52880;&#47533;&#53552; &#49440;&#53469;&#51004;&#47196; &#46028;&#50500;&#44032;&#44592;">&larr;</button>
+        <div>
+          <p class="eyebrow">MapleBoss</p>
+          <h1>&#51452;&#44036; &#48372;&#49828; &#49688;&#51061; &#44228;&#49328;&#44592;</h1>
+        </div>
+        <button class="ghost-button icon-button" id="themeToggle" type="button" aria-label="&#45796;&#53356;&#47784;&#46300; &#51204;&#54872;">&#9680;</button>
+      </header>
+
+      <main>
+        <section class="screen character-screen" id="characterScreen">
+          <div class="intro-panel">
+            <div>
+              <p class="eyebrow">&#52880;&#47533;&#53552;&#48324; &#51088;&#46041; &#51200;&#51109;</p>
+              <h2>&#44228;&#49328;&#54624; &#52880;&#47533;&#53552;&#47484; &#49440;&#53469;&#54616;&#49464;&#50836;</h2>
+              <p class="muted">&#52404;&#53356; &#50668;&#48512;, &#45212;&#51060;&#46020;, &#54028;&#54000; &#51064;&#50896;, &#47932;&#50837;&#53596; &#44552;&#50529;&#51060; &#52880;&#47533;&#53552;&#47560;&#45796; &#46384;&#47196; &#51200;&#51109;&#46121;&#45768;&#45796;.</p>
+            </div>
+            <form class="add-character-form" id="addCharacterForm">
+              <input id="characterNameInput" type="text" maxlength="16" placeholder="&#49352; &#52880;&#47533;&#53552; &#51060;&#47492;" autocomplete="off" />
+              <button class="primary-button" type="submit">&#52628;&#44032;</button>
+            </form>
+          </div>
+
+          <div class="character-grid" id="characterList"></div>
+        </section>
+
+        <section class="screen main-screen hidden" id="mainScreen">
+          <div class="character-toolbar">
+            <div>
+              <p class="eyebrow">&#54788;&#51116; &#52880;&#47533;&#53552;</p>
+              <div class="character-title-row">
+                <h2 id="currentCharacterName"></h2>
+                <button class="ghost-button small-button" id="renameCharacterButton" type="button">&#51060;&#47492; &#48320;&#44221;</button>
+                <button class="danger-button small-button" id="deleteCharacterButton" type="button">&#49325;&#51228;</button>
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button class="secondary-button" id="resetWeeklyButton" type="button">&#51452;&#44036; &#52488;&#44592;&#54868;</button>
+              <button class="primary-button" id="calculateButton" type="button">&#44228;&#49328;&#54616;&#44592;</button>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <label class="search-box">
+              <span>&#44160;&#49353;</span>
+              <input id="bossSearchInput" type="search" placeholder="&#48372;&#49828; &#51060;&#47492; &#44160;&#49353;" autocomplete="off" />
+            </label>
+            <label class="select-box">
+              <span>&#51221;&#47148;</span>
+              <select id="sortSelect">
+                <option value="default">&#44592;&#48376; &#49692;&#49436;</option>
+                <option value="name">&#51060;&#47492;&#49692;</option>
+                <option value="priceHigh">&#49440;&#53469; &#44032;&#44201; &#45458;&#51008;&#49692;</option>
+                <option value="priceLow">&#49440;&#53469; &#44032;&#44201; &#45230;&#51008;&#49692;</option>
+                <option value="checked">&#53364;&#47532;&#50612; &#52404;&#53356; &#47676;&#51200;</option>
+              </select>
+            </label>
+            <label class="loot-input">
+              <span>&#47932;&#50837;&#53596; &#49688;&#51061;</span>
+              <input id="lootInput" inputmode="numeric" placeholder="0" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="summary-grid" aria-live="polite">
+            <div class="summary-card">
+              <span>&#44208;&#51221;&#49437; &#49688;&#51061;</span>
+              <strong id="crystalTotal">0 &#47700;&#49548;</strong>
+            </div>
+            <div class="summary-card">
+              <span>&#47932;&#50837;&#53596; &#49688;&#51061;</span>
+              <strong id="lootTotal">0 &#47700;&#49548;</strong>
+            </div>
+            <div class="summary-card total-card">
+              <span>&#52509; &#49688;&#51061;</span>
+              <strong id="grandTotal">0 &#47700;&#49548;</strong>
+              <button class="copy-button" id="copyTotalButton" type="button">&#52509; &#49688;&#51061; &#48373;&#49324;</button>
+            </div>
+          </div>
+
+          <div class="status-row">
+            <span id="bossCountLabel">0&#44060; &#48372;&#49828;</span>
+            <span id="lastCalculatedLabel">&#47560;&#51648;&#47561; &#44228;&#49328;: &#50630;&#51020;</span>
+            <span id="dataUpdatedLabel"></span>
+          </div>
+
+          <div class="boss-grid" id="bossList"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="data/bosses.js"></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>
