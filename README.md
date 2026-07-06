@@ -23,6 +23,7 @@ MapleBoss/
     bosses.json
 ```
 
+
 ## 데이터 갱신
 
 결정석 가격이나 난이도가 바뀌면 `data/bosses.json`만 수정하세요.
